@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="task_import_shipment_csv" translate="label" type="text" sortOrder="400" showInDefault="1" showInWebsite="0" showInStore="0">
+            <label>Shipment CSV Import</label>
+            <tab>tasks</tab>
+            <resource>Infrangible_ImportShipmentCsv::config_import_shipment_csv</resource>
+            <group id="settings">
+                <field id="path" translate="label comment" type="text" sortOrder="100" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Path</label>
+                    <comment>The folder of the files to import, relative to the Magento root, also of the uploaded files.</comment>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="archive_path" translate="label comment" type="text" sortOrder="110" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Archive Path</label>
+                    <comment>The folder of the imported files.</comment>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="error_path" translate="label comment" type="text" sortOrder="120" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Error Path</label>
+                    <comment>The folder of the files that could not be imported.</comment>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="file_pattern" translate="label comment" type="text" sortOrder="130" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>File Pattern</label>
+                    <comment>A regular expression for the names of the files to import. Empty: all files ending in .csv.</comment>
+                </field>
+                <field id="delimiter" translate="label" type="select" sortOrder="140" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Delimiter</label>
+                    <source_model>Infrangible\ImportCsv\Model\Config\Source\Delimiter</source_model>
+                </field>
+                <field id="carrier" translate="label comment" type="select" sortOrder="150" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Carrier</label>
+                    <comment>For rows without a carrier.</comment>
+                    <source_model>Infrangible\ImportShipmentCsv\Model\Config\Source\Carrier</source_model>
+                </field>
+                <field id="send_mails" translate="label comment" type="select" sortOrder="160" showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Send Shipment Mails</label>
+                    <comment>Customers get the shipment mail of Magento with the tracking numbers.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

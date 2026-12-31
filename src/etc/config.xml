@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <task_import_shipment_csv>
+            <settings>
+                <path>var/import/shipment_csv</path>
+                <archive_path>var/import/shipment_csv/archive</archive_path>
+                <error_path>var/import/shipment_csv/error</error_path>
+                <delimiter>comma</delimiter>
+                <carrier>custom</carrier>
+                <send_mails>0</send_mails>
+            </settings>
+        </task_import_shipment_csv>
+    </default>
+</config>

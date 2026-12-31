@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+
+<!--
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="content">
+            <block class="Infrangible\ImportCsv\Block\Adminhtml\Upload" name="infrangible_import_shipment_csv_shipment_upload">
+                <block class="Infrangible\ImportShipmentCsv\Block\Adminhtml\Upload\Shipment" name="infrangible_import_shipment_csv_shipment_upload_form" as="form">
+                    <arguments>
+                        <argument name="task_name" xsi:type="string">import_shipment_csv</argument>
+                        <argument name="upload_route" xsi:type="string">infrangible_import_shipment_csv/shipment/upload</argument>
+                    </arguments>
+                </block>
+            </block>
+        </referenceContainer>
+    </body>
+</page>
