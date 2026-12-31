@@ -186,7 +186,7 @@ class Importer
         $shipmentIds = $collection === false ? [] : $collection->getAllIds();
 
         return $shipmentIds === [] ? null :
-            max(array_map(fn (mixed $shipmentId): int => $this->variables->intValue($shipmentId), $shipmentIds));
+            max(array_map($this->variables->intValue(...), $shipmentIds));
     }
 
     /**

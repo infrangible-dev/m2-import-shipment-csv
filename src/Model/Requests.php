@@ -44,7 +44,7 @@ class Requests
             $groups[ $this->getValue($row, 'order') . "\n" . $this->getValue($row, 'shipment') ][ $index + 2 ] = $row;
         }
 
-        return array_map(fn (array $group): ShipmentRequest => $this->createRequest($group), array_values($groups));
+        return array_map($this->createRequest(...), array_values($groups));
     }
 
     /**
