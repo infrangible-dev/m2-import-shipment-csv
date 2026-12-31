@@ -55,6 +55,9 @@ Stores > Configuration > Tasks > Shipment CSV Import.
 | Carrier             | Custom Value                      |
 | Send Shipment Mails | No                                |
 
+With the carrier "Custom Value", customers see the title of a tracking number as the name of the carrier. For rows
+without a carrier, fill the column `title` or select a carrier in the settings, otherwise they only see the number.
+
 ## Limits
 
 - The stock is taken from the default source. Shops with several stock sources (Multi-Source Inventory) are not
