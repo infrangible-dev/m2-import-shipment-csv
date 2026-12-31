@@ -129,7 +129,7 @@ class Importer
         $collection->addFieldToFilter('increment_id', $orderNumber);
 
         if ($storeId !== null) {
-            $collection->addFieldToFilter('store_id', $storeId);
+            $collection->addFieldToFilter('store_id', ['eq' => $storeId]);
         }
 
         $orders = array_values($collection->getItems());
