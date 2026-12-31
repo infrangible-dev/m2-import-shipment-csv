@@ -79,10 +79,6 @@ class Requests
                 $sku = $this->getValue($row, 'sku');
                 $quantity = $this->getQuantity($row);
 
-                if ($sku === '' && $quantity !== null) {
-                    throw new InvalidArgumentException('qty needs a value in the column sku');
-                }
-
                 if ($sku !== '') {
                     $previous = array_key_exists($sku, $quantities) ? $quantities[ $sku ] : 0.0;
                     $quantities[ $sku ] = $quantity === null || $previous === null ? null : $previous + $quantity;
@@ -110,6 +106,10 @@ class Requests
 
         if ($value === '') {
             return null;
+        }
+
+        if ($this->getValue($row, 'sku') === '') {
+            throw new InvalidArgumentException('qty needs a value in the column sku');
         }
 
         if (! is_numeric($value) || (float)$value <= 0) {
